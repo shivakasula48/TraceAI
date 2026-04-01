@@ -20,7 +20,7 @@ logging.basicConfig(
 # Initialize Flask Application
 app = Flask(__name__)
 app.secret_key = "replace_this_with_random_string_123"
-ADMIN_PASSWORD = "Ridhi@0807"
+ADMIN_PASSWORD = "admin"
 
 # Config Path Variables (Avoiding hardcoded slashes for cross-platform safety)
 app.config['UPLOAD_FOLDER'] = 'uploads'
