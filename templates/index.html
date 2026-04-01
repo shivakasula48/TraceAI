@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Missing Person Using AI</title>
+    
+    <!-- Deep Glassmorphism Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="cyber-bg">
+
+    <!-- 1. Top Header Bar -->
+    <div class="header-bar">
+        <h1 class="header-title gradient-text">Find Missing Person Using AI</h1>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <a href="/refresh-database" class="admin-link db-refresh-link">🔄 Synchronize DB</a>
+            <a href="/admin/login" class="admin-link">⚙️ Admin Control</a>
+        </div>
+    </div>
+
+    <!-- 2. Centered Form Card -->
+    <div class="centered-wrapper">
+        <div class="card-container glass-card">
+            
+            <!-- Flask Flash Error Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <!-- Red Alert Error Box -->
+                        <div class="alert alert-error">
+                            ⚠️ {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <h2 class="card-heading">Neural Network Processing</h2>
+            <p class="card-subtext">Upload a clear photo to parse subjects against the encrypted missing persons database framework globally.</p>
+
+            <form action="/detect" method="POST" enctype="multipart/form-data">
+                
+                <div class="file-upload-box" id="drop-zone">
+                    <input type="file" name="file" id="file-input" accept=".jpg, .jpeg, .png" required style="display: none;">
+                    <div>
+                        <span style="font-size: 2.5rem; color: #60a5fa; margin-bottom: 10px; display: block;">📂</span>
+                        <p style="color: #cbd5e1; font-weight: 500;">Click to upload image payload</p>
+                        <p style="font-size: 0.8rem; color: #475569; margin-top: 5px;">JPG, PNG up to 16MB</p>
+                    </div>
+                </div>
+
+                <!-- 3. Javascript Image Preview Target -->
+                <img id="preview-image" src="" alt="Selected Preview">
+
+                <button type="submit" class="btn">Initiate Deep Search 🔍</button>
+            </form>
+            
+
+        </div>
+    </div>
+
+    <!-- 4. Client-Site Validation & Preview Logic -->
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const previewImage = document.getElementById('preview-image');
+        const dropZone = document.getElementById('drop-zone');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            
+            if (file) {
+                // Client-Side Validation Rules
+                const validTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+                
+                // If it is NOT an image, blast a native alert!
+                if (!validTypes.includes(file.type)) {
+                    alert('⚠️ Invalid file format! Please select a valid JPG or PNG image file.');
+                    fileInput.value = ''; // Reset the input to securely prevent POST
+                    previewImage.style.display = 'none'; // Ensure preview stays closed
+                    previewImage.src = '';
+                    return;
+                }
+
+                // Render Live Image Preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    previewImage.style.display = 'inline-block'; 
+                }
+                reader.readAsDataURL(file);
+            } else {
+                // Reset clean if user cancels the file dialog popup
+                previewImage.style.display = 'none';
+                previewImage.src = '';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Complete - Nexus AI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="cyber-bg">
+
+    <!-- 1. Top Header Bar -->
+    <div class="header-bar">
+        <h1 class="header-title gradient-text">Find Missing Person Using AI</h1>
+    </div>
+
+    <!-- 2. Centered Interactive Card -->
+    <div class="centered-wrapper">
+        <div class="card-container glass-card">
+            
+            <!-- 3. Jinja2 State Routing Logic -->
+            {% if error %}
+                <!-- CASE 1: Processing Error Or Malformed Query -->
+                <div class="alert alert-warning" style="padding: 2.5rem 1.5rem; text-align: center;">
+                    <div class="result-icon">⚠️</div>
+                    <h2 class="card-heading" style="color: #fbbf24;">Processing Error</h2>
+                    <p style="font-weight: 500; font-size: 1.1rem; margin-top: 1rem;">{{ error }}</p>
+                </div>
+
+            {% elif match %}
+                <!-- CASE 2: Verified Match via L2 Mathematics (Multi-Face Logic) -->
+                <div style="text-align: left;">
+                    
+                    <!-- 1. Green Banner Header -->
+                    <div class="matches-header">
+                        ✅ {{ matches|length }} Confirmed Match(es) Isolated!
+                    </div>
+                    
+                    <!-- 2. Jinja Iteration through the matches list -->
+                    {% for person in matches %}
+                    
+                    <!-- 3. Sub-card container -->
+                    <div class="match-sub-card">
+                        
+                        <div class="match-number">Record Index #{{ loop.index }}</div>
+                        
+                        <!-- 4. Cleaned Name Title -->
+                        <div class="match-name">
+                            {{ person.name.split('.')[0] | replace('_', ' ') | title }}
+                        </div>
+                        
+                        <!-- 5. Dynamic Confidence Badge Colors -->
+                        <div style="margin-top: 0.5rem;">
+                            {% if person.confidence >= 80 %}
+                                <span class="confidence-badge high">
+                                    Confidence Rating: {{ person.confidence }}%
+                                </span>
+                            {% elif person.confidence >= 60 %}
+                                <span class="confidence-badge medium">
+                                    Confidence Rating: {{ person.confidence }}%
+                                </span>
+                            {% else %}
+                                <span class="confidence-badge low">
+                                    Confidence Rating: {{ person.confidence }}%
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                    <!-- 6. Footer Notification string -->
+                    <div style="background: rgba(16, 185, 129, 0.1); border-left: 3px solid #10b981; padding: 1rem; color: #6ee7b7; border-radius: 4px; margin-top: 2rem; font-weight: 500; font-size: 0.95rem;">
+                        <strong>Action Required:</strong> Please contact law enforcement immediately with these identity metrics.
+                    </div>
+                </div>
+
+            {% else %}
+                <!-- CASE 3: Query Clean But No Identity Match Found -->
+                <div class="alert alert-error" style="padding: 2.5rem 1.5rem; text-align: center;">
+                    <div class="result-icon">❌</div>
+                    <h2 class="card-heading" style="color: #fca5a5;">Target Not Found</h2>
+                    <p style="margin-top: 1rem; font-size: 1.05rem; font-weight: 500; color: #cbd5e1;">The system matrix found zero correlations matching this identity.</p>
+                    <p style="margin-top: 1rem; color: #ef4444; font-size: 0.95rem; font-weight: 600;">Consider registering this subject with authorities.</p>
+                </div>
+            {% endif %}
+
+            <!-- 4. Rest API Reboot Link -->
+            <div style="margin-top: 2.5rem;">
+                <a href="/" class="btn-outline" style="text-decoration: none; display: inline-block;">&larr; Initiate New Search</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

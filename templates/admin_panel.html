@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Nexus AI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="cyber-bg">
+
+    <!-- Primary Logo Header -->
+    <div class="header-bar">
+        <h1 class="header-title gradient-text">Find Missing Person Using AI</h1>
+    </div>
+    
+    <!-- Secondary Nav Bar directly targeting explicit links -->
+    <div class="sub-nav">
+        <h2>Admin Overview Panel</h2>
+        <div style="display: flex; gap: 1rem;">
+            <a href="/" class="admin-link">&larr; Public Search Interface</a>
+            <a href="/admin/logout" class="admin-link" style="color: #fca5a5; border-color: rgba(239, 68, 68, 0.2);">🔓 Revoke System Access</a>
+        </div>
+    </div>
+
+    <!-- Active Grid Engine -->
+    <div class="dashboard-container">
+        
+        <!-- LEFT SECTION: Upload Bounds -->
+        <div class="left-col">
+            <div class="glass-card" style="padding: 2rem;">
+                <h3 class="card-heading" style="font-size: 1.3rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">➕ Append Node</h3>
+                
+                {% if error %}
+                    <div class="alert alert-error">⚠️ {{ error }}</div>
+                {% endif %}
+                
+                {% if success %}
+                    <div class="alert alert-success">✅ {{ success }}</div>
+                {% endif %}
+                
+                <form action="/admin/upload-person" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="person_name">Biometric Identifier Name</label>
+                        <input type="text" id="person_name" name="person_name" class="cyber-input" placeholder="e.g. John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Facial Scan Node (.jpg, .png)</label>
+                        <div class="file-upload-box" onclick="document.getElementById('photo-upload').click()">
+                            <p style="margin: 0; color: #94a3b8; font-weight: 500;">Click to map new image payload</p>
+                            <input type="file" id="photo-upload" name="photo" accept=".png, .jpg, .jpeg" required style="display: none;" onchange="previewImage(event)">
+                        </div>
+                    </div>
+                    
+                    <img id="preview-image" src="#" alt="Preview">
+                    <p id="file-name-display" style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.5rem; display: none;"></p>
+                    
+                    <button type="submit" class="btn">Integrate Node into Framework</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- RIGHT SECTION: Directory Loops -->
+        <div class="right-col">
+            <div class="glass-card" style="padding: 2rem;">
+                <h3 class="card-heading" style="font-size: 1.3rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>📋 Encrypted Matrices</span>
+                    <span class="db-badge">Active Records: {{ total }}</span>
+                </h3>
+                
+                {% if not persons %}
+                    <div style="padding: 2rem; text-align: center; color: #cbd5e1; background: rgba(15,23,42,0.4); border-radius: 12px; border: 1px dashed rgba(255,255,255,0.1);">
+                        Database Arrays Empty.
+                    </div>
+                {% else %}
+                    <div style="margin-top: 1rem;">
+                        {% for person in persons %}
+                        <div class="person-item">
+                            <span class="name">{{ person.clean_name }}</span>
+                            
+                            <form action="/admin/delete-person" method="POST" style="margin: 0;" onsubmit="return confirmDelete('{{ person.clean_name }}')">
+                                <input type="hidden" name="filename" value="{{ person.filename }}">
+                                <button type="submit" class="btn-delete">Eliminate</button>
+                            </form>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- JavaScript Local Logic Hooks -->
+    <script>
+        function previewImage(event) {
+            const input = event.target;
+            const imagePreview = document.getElementById('preview-image');
+            const nameDisplay = document.getElementById('file-name-display');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                    nameDisplay.textContent = input.files[0].name;
+                    nameDisplay.style.display = 'block';
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                imagePreview.style.display = 'none';
+                nameDisplay.style.display = 'none';
+            }
+        }
+        
+        function confirmDelete(name) {
+            return confirm("WARNING: Destructive Action.\nAre you absolutely certain you want to permanently erase " + name + " from the facial recognition matrix?");
+        }
+    </script>
+</body>
+</html>

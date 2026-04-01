@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Access - Nexus AI</title>
+    
+    <!-- Deep Glassmorphism Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link strictly to the external style.css schema -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="cyber-bg">
+
+    <!-- 1. Top Header Bar -->
+    <div class="header-bar">
+        <h1 class="header-title gradient-text">Find Missing Person Using AI</h1>
+    </div>
+
+    <!-- 2. Centered Form Container -->
+    <div class="centered-wrapper">
+        <div class="card-container glass-card" style="max-width: 480px;">
+            
+            <!-- 3. Icon, Headings effortlessly parsing properly -->
+            <div style="font-size: 3rem; margin-bottom: 1.5rem; filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.4));">🔒</div>
+            <h2 class="card-heading">Admin Directory Login</h2>
+            <p class="card-subtext">Biometric Database Administration Area. Restricted Access.</p>
+
+            <!-- 4. Dynamic Python Flask Error Evaluation -->
+            {% if error %}
+                <div class="alert alert-error">
+                    ⚠️ {{ error }}
+                </div>
+            {% endif %}
+
+            <!-- 5. Form logically POSTing -->
+            <form action="/admin/login" method="POST">
+                <div class="form-group">
+                    <input type="password" name="password" class="cyber-input" placeholder="Enter Secure Passkey" required>
+                </div>
+                <button type="submit" class="btn">Authenticate Endpoint</button>
+            </form>
+            
+            <!-- 6. Logging footer cleanly mapped -->
+            <p style="font-size: 0.8rem; color: #64748b; margin-top: 2rem; font-style: italic;">Unauthorized access anomalies are logged structurally.</p>
+            
+            <a href="/" style="display: block; margin-top: 1.5rem; font-size: 0.9rem; color: #60a5fa; text-decoration: none; font-weight: 500; transition: color 0.2s;">&larr; Return to Central Search</a>
+        </div>
+    </div>
+
+</body>
+</html>
