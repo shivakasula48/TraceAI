@@ -1,7 +1,3 @@
-> **⚠️ Ownership Notice:** This is a freelance project. All intellectual property rights, source code, and assets belong exclusively to the customer/owner who commissioned and paid for this work. Unauthorized reproduction, distribution, or use without the owner's written consent is strictly prohibited.
-
----
-
 # TraceAI — Find Missing Persons Using AI
 
 A Flask-based web application that uses deep-learning facial recognition to cross-reference uploaded photos against a local database of missing persons. Upload a photo, and the AI instantly compares every face in it against 500+ stored identities, returning match results with confidence scores.
@@ -239,6 +235,14 @@ The admin panel provides a UI for managing the missing persons database without 
 
 ---
 
-## License
+## License & Legal Notice
 
-This project is for educational and research purposes. Please ensure compliance with local privacy laws and regulations when deploying facial recognition systems.
+> **⚠️ IMPORTANT — READ BEFORE PROCEEDING**
+>
+> This project is a **commissioned freelance work**. All intellectual property rights, including but not limited to source code, assets, design, and documentation, are exclusively owned by the client who paid for this project.
+>
+> **Unauthorized downloading, cloning, forking, redistribution, or any form of reproduction of this repository is strictly prohibited and illegal.** Any violation may result in legal action under applicable intellectual property and copyright laws.
+>
+> This repository is hosted on GitHub solely for the owner's access and deployment purposes. If you are not the authorized owner, you do not have permission to use any part of this codebase.
+>
+> Please ensure compliance with local privacy laws and regulations when deploying facial recognition systems.
