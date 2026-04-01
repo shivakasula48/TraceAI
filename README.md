@@ -235,14 +235,12 @@ The admin panel provides a UI for managing the missing persons database without 
 
 ---
 
-## License & Legal Notice
+## Freelance Project Notice
 
-> **⚠️ IMPORTANT — READ BEFORE PROCEEDING**
+> 💼 **This is a freelance project** built and delivered for a client.
 >
-> This project is a **commissioned freelance work**. All intellectual property rights, including but not limited to source code, assets, design, and documentation, are exclusively owned by the client who paid for this project.
+> We are **available for freelance work** — if you need a similar application or any custom software built, feel free to reach out!
 >
-> **Unauthorized downloading, cloning, forking, redistribution, or any form of reproduction of this repository is strictly prohibited and illegal.** Any violation may result in legal action under applicable intellectual property and copyright laws.
+> 📧 **Contact:** [shivakasula10@gmail.com](mailto:shivakasula10@gmail.com)
 >
-> This repository is hosted on GitHub solely for the owner's access and deployment purposes. If you are not the authorized owner, you do not have permission to use any part of this codebase.
->
-> Please ensure compliance with local privacy laws and regulations when deploying facial recognition systems.
+> We specialize in AI/ML applications, web development, facial recognition systems, and full-stack Python projects. Let's build something great together.
